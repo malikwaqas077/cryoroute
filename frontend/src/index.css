@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --color-night: #0b2545;
+  --color-night-2: #13315c;
+  --color-ice: #7fd3ff;
+  --color-frost: #eaf4fb;
+  --color-mist: #f5f8fb;
+  --color-line: #d8e3ed;
+  --color-ink: #10223a;
+  --color-ink-soft: #4a5d74;
+  --color-brand: #1d6fa3;
+  --color-brand-soft: #dcecf7;
+  --color-amber: #f0a020;
+  --color-amber-soft: #fff3dc;
+  --color-warn-ink: #8a5300;
+  --color-danger: #c4342a;
+  --color-danger-soft: #fdeceb;
+  --color-good: #136b44;
+  --color-good-soft: #e3f4ec;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-mist text-ink antialiased; font-feature-settings: 'tnum' 1, 'cv11' 1; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+@utility card { @apply bg-white rounded-xl border border-line shadow-[0_1px_2px_rgba(16,34,58,0.05)]; }
+@utility btn { @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-night-2; }
+@utility btn-ghost { @apply btn bg-white border border-line text-ink hover:bg-frost; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+@utility label { @apply text-[11px] uppercase tracking-wider text-ink-soft font-semibold; }
+.leaflet-container { font-family: var(--font-sans); border-radius: 0.75rem; }

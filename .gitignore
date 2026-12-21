@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+backend/results/.assistant_calls.json
+.env
+*.env
+backend/results/milp.log

@@ -1,0 +1,8 @@
+services:
+  cryoroute:
+    build: .
+    ports: ["8513:8513"]
+    environment:
+      # optional: enables Claude answers in the planner's assistant (capped per day)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    restart: unless-stopped
