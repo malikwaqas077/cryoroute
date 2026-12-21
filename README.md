@@ -6,7 +6,7 @@ A self-initiated demo by Waqas Ahmad for the University of Manchester × BOC KTP
 It is not affiliated with or endorsed by BOC or Linde, and it uses no BOC data.
 
 - **Live demo:** https://waqas-thinkcentre-m91p.tail92ae0.ts.net/cryoroute/
-- **Walkthrough video (90 s):** [docs/CryoRoute_Demo_Waqas_Ahmad.mp4](docs/CryoRoute_Demo_Waqas_Ahmad.mp4), also attached to the [v0.1.0 release](https://github.com/malikwaqas077/cryoroute/releases/tag/v0.1.0)
+- **Walkthrough video (100 s):** [docs/CryoRoute_Demo_Waqas_Ahmad.mp4](docs/CryoRoute_Demo_Waqas_Ahmad.mp4), also attached to the [v0.1.0 release](https://github.com/malikwaqas077/cryoroute/releases/tag/v0.1.0)
 - **API docs:** `/cryoroute/api/docs` on the live site
 
 ![Delivery plan](docs/screenshots/03-plan.png)
@@ -44,7 +44,7 @@ All numbers below come from `backend/scripts/benchmark.py`; the outputs are save
 | Winter roads | 27 → **4** | £46.42 → **£37.56** | 26,000 → **21,212** |
 
 - **Forecasting:** the mean backtest error (MAPE) is 13.4%, against 33.4% for a 7-day moving average.
-- **Exact check:** see `backend/results/milp_gap.json` and the Method screen. On single-day routing sub-problems that HiGHS solves exactly, ALNS reaches or nearly reaches the optimum in about 0.1 s.
+- **Exact check:** on 10 single-day routing sub-problems (9 to 11 sites, up to 3 tankers), HiGHS proved the optimum in 4 to 193 s. ALNS matched it on 8 of 10 and averaged 0.24% above it (worst 1.8%), in about 0.1 s each (`backend/results/milp_gap.json`).
 - **Ablation:** on this instance size, adaptive operator selection gives no measurable gain over a uniform choice. That is reported as-is; whether it helps at real fleet scale is a research question for the KTP.
 
 The surge result shows a real limit: the forecast lags a sudden 25% jump in demand. In a KTP, customer production plans and telemetry anomaly detection would feed in here.
